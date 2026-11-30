@@ -1,96 +1,40 @@
 # About AI Assistant
 
-## About AI Assistant
+AI Assistant helps you find your way around DecisionRules, understand rules, and turn business requirements into rules and workflows. Start with a question, describe a change, or choose a Skill.
 
-DecisionRules AI Assistant brings natural-language guidance and AI-assisted authoring directly into the DecisionRules application. It combines general language-model capabilities with DecisionRules-specific knowledge and the context of the page where you are working.
+## Accessing AI Assistant
 
-The Assistant can help you:
+Select **AI Assistant** in the application’s upper-right corner. Drag the left edge of the panel to make it wider. In Cloud, the **Free Trial**, **Lite Plan**, and higher plans include AI Assistant. Your Space Role must include **Use AI Assistant**. Organization administrators can manage this permission under **Organization → Space Roles**.
 
-* Answer product questions using DecisionRules Documentation and Academy content
-* Find pages and controls in the application
-* Create Decision Tables, Scripting Rules, Lookup Tables, and Decision Flows
-* Prepare reviewable changes to existing Decision Tables, Scripting Rules, and Decision Flows
-* Plan and generate a complete process containing multiple rules and Decision Flows
-* Generate function expressions, test inputs, test suites, and rule summaries
-* Find a suitable template for a described use case
+![The full AI Assistant panel with starter suggestions, History, Skills, and the message composer](../.gitbook/assets/aia-1.28.1-tall-assistant.png)
 
-Specialized agents handle these tasks. The agents use the current page, current rule, selected Decision Table cells, attached files, and other available context when the task requires it.
+## Start with a prompt or a Skill
 
-{% hint style="info" %}
-Decision Flow Architect and Process Architect require DecisionRules App **1.26.2 or later** and AI Engine **1.3.0 or later** in self-hosted deployments.
-{% endhint %}
+Type your own request or select a suggested task to send its starter prompt. To prepare a specific task such as generating a Decision Table or planning a process, select **Skills** in the panel header. A Skill adds an editable entry to the composer so you can supply details before sending.
 
-### Suggestions and Follow-ups
+Skills follow your effective permissions in the current Space. A user who can read rules can use eligible read actions. Creating and editing require the corresponding Space permissions. The Assistant checks those permissions again when an action runs. See [Skills and permissions](skills-and-permissions.md).
 
-When you open a new AI Assistant chat, predefined suggestions provide examples relevant to the current page and selected agent. Selecting a suggestion fills the input with a ready-to-use prompt.
+## Review Before You Apply
 
-After some responses, the Assistant may also show suggested follow-up prompts. Select one to continue the same conversation and build on the current result.
+New chats start in **Ask for approval**. Use **Permission settings** beside the composer to change the mode for that chat.
 
-Suggestions are optional. You can always enter your own request instead.
+* **Ask for approval** asks you to review and confirm proposed writes in chat.
+* **Approve for me** saves eligible actions automatically. Actions such as starting a process plan or publishing a revision still require explicit confirmation. See [all approval and recovery steps](approvals-drafts-and-recovery.md).
 
-### Agents
+Review the action and its target before approving. After the operation, check the outcome in the conversation and use the result link when one is available. Open the saved rule to test the change before publishing it.
 
-Each specialized agent is designed for a particular task. You usually do not need to select an agent manually because the Assistant can route a clear request to the relevant capability.
+With **Space Versioning** off, the Assistant works directly in the current Space. With it on, the Assistant uses the selected revision. You can read rules in **Published** and choose a **Draft** to save changes. The Assistant can prompt you to choose a draft in chat. See [working with and without Space Versioning](approvals-drafts-and-recovery.md#work-with-and-without-space-versioning).
 
-If you want to control the task directly, select an agent from the dropdown in the chat input. The available agents change according to the current page. For example, creation agents are available on the Rules List, while editing agents are shown on the corresponding rule detail page.
+## AI Assistant Chat History
 
-See [AI Assistant Features](ai-assistant-features/) for the complete feature list and availability.
+Select **History** to find saved conversations in your current Space. Search by title or choose **Load more** when available. Use **More actions** on a conversation to rename, pin, or delete it. A chat tied to a specific revision can be continued from that revision. If an older chat has no revision context after Space Versioning is turned on, start a new chat.
 
-{% hint style="success" %}
-Our team is continually extending and improving AI Assistant. If you are missing a useful feature or agent, contact our Sales team to discuss your use case.
-{% endhint %}
+![The full History panel with its search field, sample chats, and Load more](../.gitbook/assets/aia-1.28.1-history-12-conversations.png)
 
-### Review Before You Apply
+## Give the Assistant useful context
 
-AI-generated rule and process content is presented for review before it changes your space.
+State the business outcome and include examples or boundary cases. Depending on the task, the Assistant can use your open rule, selected Decision Table cells, Test Bench input, and earlier chat messages. Type `@` and select an accessible rule version to reference it explicitly. If **Upload files** is available in your configuration, you can also attach supporting files.
 
-* Creating a rule requires the explicit **Import Rule** action.
-* Editing a rule requires **Apply Changes**, followed by the normal **Save** action in the editor.
-* Generating a process keeps all generated content as a proposal until **Import process** is selected.
+Save or discard unsaved changes in the rule editor before asking the Assistant to modify that rule. If the Assistant asks a question, answer in the same chat and review the updated plan or action.
 
-Always inspect and test generated logic before saving or publishing it.
-
-### AI Assistant Chat History
-
-AI Assistant saves conversations automatically. You can return to a previous session after closing the panel or navigating elsewhere.
-
-#### Where to Find It
-
-Open the AI Assistant panel and select **History** in the header.
-
-<figure><img src="../.gitbook/assets/aia-history.png" alt="AI Assistant History with saved, searchable conversations"><figcaption><p>Return to an earlier AI Assistant conversation from History.</p></figcaption></figure>
-
-#### What You Can Do
-
-You can:
-
-* Open a previous session and continue the conversation
-* Search loaded sessions by words from prompts, responses, titles, or rule names
-* Pin important sessions
-* Delete sessions you no longer need
-
-Sessions are ordered from newest to oldest and show their title, latest-message preview, and last updated time.
-
-When you switch spaces, the history refreshes to show sessions belonging to the selected space.
-
-### Context-Aware Assistance
-
-AI Assistant can use more than the text entered in the current prompt. Depending on the selected agent and model, its context can include:
-
-* The current page or open rule
-* Selected Decision Table cells and current Test Bench data
-* Supported files attached with the attachment button, drag and drop, or clipboard paste
-* Shared Space Knowledge associated with the current space
-* Previous messages in the current chat session
-
-This context helps the Assistant respond to targeted requests without requiring you to repeat the complete background every time.
-
-### Accessing AI Assistant
-
-AI Assistant is available on the **Lite Plan** or higher. It is also included in the **Free Trial**.
-
-Open it from the right panel by selecting **AI Assistant** in the upper-right corner of the page.
-
-Access also depends on the user's Space Role. The role must include the **Use AI Assistant** permission. Organization administrators can manage it under **Organization → Space Roles**.
-
-For Cloud and self-hosted configuration, see [Assistant Setup](assistant-setup/).
+Explore [AI Assistant Features](ai-assistant-features/) for examples by rule type. See [Assistant Setup](assistant-setup/) for Cloud and self-hosted configuration.

@@ -10,7 +10,7 @@ description: >-
 **Production Container**
 {% endhint %}
 
-### Introduction
+## Introduction
 
 DecisionRules AI Engine provides the AI-powered services used by DecisionRules AI Assistant and AI-assisted integrations. It accepts requests from DecisionRules Server, routes them to specialized agents, communicates with the configured AI provider, and returns streamed or complete responses.
 
@@ -30,7 +30,7 @@ AI Engine keeps model-specific processing separate from the main application run
 AI Engine is optional. It is not required for a standard DecisionRules deployment without AI-assisted features.
 {% endhint %}
 
-### Requirements
+## Requirements
 
 AI Engine requires:
 
@@ -40,17 +40,18 @@ AI Engine requires:
 * Provider credentials configured at the organization, environment, application, or request level
 * Enough CPU and memory for the expected workload
 
-#### Minimal Requirements
+### Minimal Requirements
 
 * 700 MB memory
 
-#### Version Compatibility
+### Version Compatibility
 
 Use the AI Engine version that matches the deployed DecisionRules App version. **App version** means the compatible DecisionRules Client and Server version.
 
 | AI Engine Version | Supported App Version(s)          |
 | ----------------- | --------------------------------- |
-| `1.4.0`           | `1.28.0` ≤ App Version            |
+| `1.5.0`           | `1.28.1`                          |
+| `1.4.0`           | `1.28.0` ≤ App Version < `1.28.1` |
 | `1.3.0`           | `1.26.2` ≤ App Version < `1.28.0` |
 | `1.2.0`           | `1.26.1` ≤ App Version < `1.26.2` |
 | `1.1.0`           | `1.25.2` ≤ App Version < `1.26.1` |
@@ -59,21 +60,23 @@ Use the AI Engine version that matches the deployed DecisionRules App version. *
 {% hint style="warning" %}
 Decision Flow Architect, Process Architect, and their related Authoring MCP tools require AI Engine **1.3.0 or later** together with DecisionRules App **1.26.2 or later**.
 
-Revision-aware AI Assistant context in versioned spaces and AI edits of a Decision Table's name or description require AI Engine **1.4.0 or later** together with DecisionRules App **1.28.0 or later**.
+Revision-aware AI Assistant context and AI edits of a Decision Table’s name or description were introduced in DecisionRules App **1.28.0** with AI Engine **1.4.0**.
+
+For the updated Skills, approvals, and draft selection workflows in DecisionRules **1.28.1**, use AI Engine **1.5.0**. Reviewed edits to existing rules in versioned Spaces require MongoDB transaction support.
 {% endhint %}
 
-### Setup
+## Setup
 
-#### Where to Get It
+### Where to Get It
 
-Download the production image from [DecisionRules AI Engine on Docker Hub](https://hub.docker.com/r/decisionrules/ai-engine).
+Choose a production image tag from [DecisionRules AI Engine on Docker Hub](https://hub.docker.com/r/decisionrules/ai-engine/tags) that matches your App version in the table above.
 
-#### Application Information
+### Application Information
 
 * Default port: `8084`
-* Health endpoint: `/health-check`
+* Health endpoint: `GET /health-check` returns the service status and engine version.
 
-#### Before You Start
+### Before You Start
 
 Make sure that:
 
@@ -86,21 +89,27 @@ Make sure that:
 See also:
 
 * [Assistant Setup](../ai-assistant/assistant-setup/)
-* [Environment Variables](../other-deployment-options/docker-and-on-premise/containers-environmental-variables.md#ai-engine)
+* [Environment Variables](../other-deployment-options/docker-and-on-premise/containers-environmental-variables.md), **AI Engine** tab
 * [DecisionRules Distribution Server](decisionrules-distribution-server.md)
 * [DecisionRules Client](client-app.md)
 * [DecisionRules Server](server-app.md)
 
-### Run the Container
+## Run the Container
 
-You can run AI Engine directly with Docker or through Docker Compose.
+Set `AI_ENGINE_TAG` to the compatible production tag you selected on Docker Hub. Use the same tag when pulling and running the image.
 
-#### Run with Docker
+```bash
+export AI_ENGINE_TAG='<compatible-production-tag>'
+```
+
+Replace `<compatible-production-tag>` with the published tag for your App version before running the commands below.
+
+### Run with Docker
 
 Pull the image:
 
 ```bash
-docker pull decisionrules/ai-engine
+docker pull "decisionrules/ai-engine:${AI_ENGINE_TAG}"
 ```
 
 Run the container:
@@ -112,19 +121,19 @@ docker run -d \
   -e AIA_FAMILY=openai \
   -e AIA_MODEL=gpt-4o-mini \
   -e AIA_SECRET=YOUR_PROVIDER_SECRET \
-  decisionrules/ai-engine
+  "decisionrules/ai-engine:${AI_ENGINE_TAG}"
 ```
 
 If every request supplies its own AI configuration, the default provider environment variables are optional.
 
-#### Run with Docker Compose
+### Run with Docker Compose
 
 Create a `docker-compose.yml` file:
 
 ```yaml
 services:
   ai-engine:
-    image: decisionrules/ai-engine
+    image: "decisionrules/ai-engine:${AI_ENGINE_TAG}"
     ports:
       - "8084:8084"
     environment:
@@ -140,16 +149,16 @@ Start the service:
 docker compose up -d
 ```
 
-#### Verify the Deployment
+### Verify the Deployment
 
 After startup, confirm that:
 
 * The AI Engine container remains healthy
-* `GET /health-check` returns a successful response
+* `GET /health-check` returns `status: ok` and the expected AI Engine version
 * AI Engine can reach the configured provider
 * AI Engine can reach DecisionRules Distribution Server
-* DecisionRules Client and Server can complete an AI Assistant request
+* A user with **Use AI Assistant** and the permissions for the action can complete a request from the client through DecisionRules Server
 
 For AI Engine 1.3.0 or later, also perform a smoke test that creates a Decision Flow proposal and a Process Architect plan without importing them.
 
-For AI Engine 1.4.0, also ask the AI Assistant to rename a Decision Table and confirm that the new name appears in the preview and is applied only after you apply the proposal.
+For DecisionRules **1.28.1** and AI Engine **1.5.0**, select **Ask for approval**, request a small rule change, and confirm it in chat. If Space Versioning is enabled, use an editable draft and reopen the conversation from that same revision. Verify the result in chat and in the saved rule. See the [updated Assistant Setup](../ai-assistant/assistant-setup/).

@@ -4,7 +4,7 @@ description: Create and Edit Decision Flows with AI
 
 # Create and Edit Decision Flows
 
-## Create and Edit Decision Flows
+The steps below show DecisionRules **1.28.1** with AI Engine **1.5.0**. See the [compatibility matrix](../../decisionrules-applications/applications-compability-matrix.md) for other versions.
 
 Decision Flow Architect creates and updates visual workflows from natural-language instructions. It can orchestrate existing DecisionRules resources together with branches, iterations, data transformations, variables, configuration values, and other supported Decision Flow nodes.
 
@@ -13,23 +13,17 @@ Decision Flow Architect creates and updates visual workflows from natural-langua
 | Create a Decision Flow | Rules List           |
 | Edit a Decision Flow   | Decision Flow Detail |
 
-{% hint style="info" %}
-Decision Flow Architect requires DecisionRules App **1.26.2 or later** and AI Engine **1.3.0 or later** in self-hosted deployments.
-{% endhint %}
-
-### Decision Flow or Process Architect?
+## Decision Flow or Process Architect?
 
 Use **Decision Flow Architect** when the result should be one Decision Flow, especially when the rules it needs to orchestrate already exist.
 
 Use [Process Architect](design-and-build-a-complete-process.md) when the request requires several new or reused rules plus the Decision Flows that connect them. Process Architect plans and generates the complete set of resources together.
 
-### Create a Decision Flow
+## Create a Decision Flow
 
-<figure><img src="../../.gitbook/assets/image (438).png" alt="Decision Flow Architect selected with a complete flow prompt"><figcaption><p>Describe the workflow and select Decision Flow Architect.</p></figcaption></figure>
+Open AI Assistant from the **Rules List** and describe the flow. You can also use **Generate Decision Flow** from [Skills](../skills-and-permissions.md).
 
-Open AI Assistant from the **Rules List**, select **Decision Flow Architect**, and describe the workflow you want to create.
-
-#### What to Include in Your Prompt
+### What to Include in Your Prompt
 
 Describe:
 
@@ -45,7 +39,7 @@ Describe:
 
 Be explicit about formulas, mappings, branch conditions, and required output fields. The Assistant asks a clarification question when a flow-shaping choice cannot be inferred safely.
 
-#### Self-Contained Example
+### Self-Contained Example
 
 > Create a Decision Flow named Application Routing.
 >
@@ -55,7 +49,7 @@ Be explicit about formulas, mappings, branch conditions, and required output fie
 >
 > Do not call any existing rules or external services.
 
-#### Using Existing Rules
+### Using Existing Rules
 
 When the flow contains business-rule nodes, the Assistant inspects the selected space and binds them to existing resources by rule alias. It uses the bound rule's Input and Output Models when preparing mappings and downstream references.
 
@@ -65,32 +59,23 @@ If the requested rule is missing or several candidates could satisfy the same pu
 The example on this page uses only flow-native nodes so it can be followed in any space. Decision Flow Architect can also orchestrate existing rules, but a reusable example would depend on rules and Input and Output Models specific to the reader's space. For that workflow, include the exact rule alias and version in the prompt and describe how the flow inputs and prior node outputs map to the rule's saved Input Model.
 {% endhint %}
 
-#### Review the Proposal
+### Review the Proposal
 
-The generated preview summarizes:
+Review the target and any summary in chat. You can decline it and specify a different value or binding.
 
-* Flow name and description
-* Public inputs and outputs
-* Main workflow steps
-* Editable configuration values
+With **Ask for approval**, review the proposed write in chat and confirm it before saving. With **Approve for me**, eligible changes are saved automatically. In a versioned Space, choose an editable draft when prompted. Read the outcome in chat to see what was saved. Open the saved Decision Flow and test mappings, branches, iterations, and outputs before publishing. See [approvals, drafts, and recovery](../approvals-drafts-and-recovery.md).
 
-Adjust any exposed configuration values before importing. Review the proposed steps and ensure that the correct existing rules are referenced.
+> Create a self-contained Decision Flow called Parcel Routing Example. Use `weightKg` as the input and `route` as the output. Assign `Standard` up to and including 2 kg and `Heavy` above 2 kg.
 
-Select **Import Rule** to create the Decision Flow. DecisionRules validates the flow and applies automatic layout before it is persisted.
+![AI Assistant asks for permission to create a self-contained Decision Flow for parcel routing](../../.gitbook/assets/aia-1.28.1-flow-request.jpg)
 
-The flow is not created until you select **Import Rule**.
+_Review and approve creating the flow in chat. Then open the saved result and check the branches in Designer._
 
-{% hint style="warning" %}
-Open and test the generated Decision Flow after import. Verify every rule binding, input mapping, branch, iteration, and output before publishing it.
-{% endhint %}
+## Edit an Existing Decision Flow
 
-### Edit an Existing Decision Flow
+Open the Decision Flow and describe the requested change in AI Assistant. It can use the current flow to prepare a targeted edit.
 
-<figure><img src="../../.gitbook/assets/image (439).png" alt="Applied AI Assistant edit proposal on Decision Flow Detail"><figcaption><p>Inspect the proposed flow changes before selecting Apply Changes.</p></figcaption></figure>
-
-Open the Decision Flow you want to change and select **Editing Decision Flow** in AI Assistant. The Assistant loads the complete current flow and prepares a proposal for the requested update.
-
-#### Editing Examples
+### Editing Examples
 
 > Add a branch that sends applications with `fraudRisk = "High"` directly to manual review.
 
@@ -102,7 +87,7 @@ Open the Decision Flow you want to change and select **Editing Decision Flow** i
 
 > Remove the obsolete HTTP request and connect the validation node directly to the pricing node.
 
-#### Supported Changes
+### Supported Changes
 
 The Assistant can prepare changes to:
 
@@ -116,25 +101,23 @@ It prefers targeted changes for a localized request so unrelated nodes remain un
 
 The flow's identity, alias, version, and other unchanged settings are preserved.
 
-#### Review, Apply, Undo, and Save
+### Review and save a change
 
-The proposal indicates whether the workflow, Input Model, or Output Model will change and includes a structured preview of the update.
+Review the action and target version in chat. In a versioned Space, choose an editable draft when prompted. If the proposal needs changes, decline it and refine the request.
 
-* Select **Apply Changes** to place the proposal in the current editor.
-* Use **Undo** to revert the applied proposal as one editing step.
-* Select **Save** to persist the updated flow.
+After saving, open the flow in **Designer**. Verify the affected aliases, versions, mappings, branches, and public models. In **Test Bench**, exercise the modified path and one path that should stay the same. For example, after changing the cutoff to 3 kg, check that 3 kg returns `Standard` and 4 kg returns `Heavy`.
 
-{% hint style="info" %}
-**Apply Changes** does not save the Decision Flow. You must still select **Save**.
-{% endhint %}
+![Decision Flow canvas showing both branches with a proposed cutoff update waiting for approval in chat](../../.gitbook/assets/aia-1.28.1-flow-edit.jpg)
 
-### Generate Test Input
+_Review the proposed branch change in chat while keeping the flow open in Designer._
 
-On Decision Flow Detail, **Generate Input** can create data that follows the flow's public Input Model. It can also use the contents of bound Decision Tables and Lookup Tables as supporting context when choosing useful scenarios.
+## Generate Test Input
 
-Review the result before applying it to Test Bench, especially when the flow calls external services or depends on data outside the generated input.
+Open the flow and select **Generate Rule Inputs** in **Skills**. Ask for input that follows the public Input Model and exercises a specific branch or boundary. Review the example, copy it into **Test Bench**, and select **Run**. If the flow calls a service, use an input and environment suitable for testing that dependency.
 
-### Troubleshooting
+For a failed completed Test Run, see [Investigate a failed test run](./#investigate-a-failed-test-run).
+
+## Troubleshooting
 
 If the Assistant cannot create or edit the flow:
 

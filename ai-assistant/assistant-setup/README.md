@@ -1,74 +1,41 @@
 ---
-description: >-
-  This section covers how to configure and manage AI models used by the AI
-  Assistant in DecisionRules.
+description: Configure access and AI providers for DecisionRules AI Assistant.
 ---
 
 # Assistant Setup
 
-## Assistant Setup
+Use DecisionRules’ managed AI integration in Cloud, or run DecisionRules AI Engine with a supported provider in a self-hosted deployment.
 
-DecisionRules AI Assistant supports managed Cloud operation and configurable self-hosted operation.
+## Cloud Version
 
-### Cloud Version
+DecisionRules manages the AI Engine, compatible application versions, and the default provider configuration. Access follows your subscription and Space Role. Free Trial, paid Lite, and higher plans include a plan-specific AI usage allowance.
 
-In the **Cloud version**, DecisionRules manages the AI integration.
+Grant **Use AI Assistant** in **Organization → Space Roles** for users who need the panel. A Skill also requires the normal Space permissions for its action. See [Skills and permissions](../skills-and-permissions.md).
 
-* No additional AI Engine setup is required
-* AI Assistant is available according to your subscription and Space Role
-* DecisionRules maintains the provider configuration and compatible application versions
+### Model and Usage Limits
 
-#### Model and Usage Limits
+The managed model can change as the service is updated. Your subscription determines AI usage limits. See the provider’s [Vertex AI data governance](https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance) and [Gemini data governance](https://cloud.google.com/gemini/docs/discover/data-governance) documentation.
 
-The managed Assistant is powered by **Gemini for Business** and currently uses `gemini-3.7-flash`. The exact model can change as the service is updated.
+## Docker and On-Premise Versions
 
-Usage limits are determined by the subscription plan. Free Trial, paid Lite, and higher plans include a plan-specific number of AI generations.
+Run DecisionRules AI Engine alongside the DecisionRules applications. Configure **`AI_ENGINE_URL` on DecisionRules Server** so the Server can reach AI Engine. The browser connects through DecisionRules Server. See the **Server (required)** tab in [Environment Variables](../../other-deployment-options/docker-and-on-premise/containers-environmental-variables.md).
 
-{% hint style="success" %}
-User data sent for an AI request is used to generate that response and is not used to train the underlying AI model. For provider information, see [Vertex AI data governance](https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance) and [Gemini data governance](https://cloud.google.com/gemini/docs/discover/data-governance).
-{% endhint %}
+### Match the Application Versions
 
-### Docker and On-Premise Versions
+For the updated AI Assistant in **1.28.1**, use DecisionRules Client and Server **1.28.1** with AI Engine **1.5.0**. See the [Applications Compatibility Matrix](../../decisionrules-applications/applications-compability-matrix.md) for other versions.
 
-Self-hosted deployments run DecisionRules AI Engine as a separate optional application and connect it to a supported AI provider.
+Reviewed edits to existing rules in a versioned Space require MongoDB transaction support. Verify that your database and deployment topology support it before enabling these workflows.
 
-{% hint style="info" %}
-Set the **`AI_ENGINE_URL`** environment variable on DecisionRules Server. See [Environment Variables](../../other-deployment-options/docker-and-on-premise/containers-environmental-variables.md#server-required).
-{% endhint %}
+### Configure an AI Provider
 
-#### Match the Application Versions
+DecisionRules uses the first available configuration in this order:
 
-Use an AI Engine version compatible with the DecisionRules Client and Server version in the same deployment.
+1. [Organization provider](define-ai-provider.md)
+2. [Environment provider](../../environment/ai-assistant-provider.md)
+3. [AI Engine application defaults](../../decisionrules-applications/decisionrules-ai-engine.md)
 
-Decision Flow Architect, Process Architect, and the other AI authoring improvements introduced in this release require:
+Configure credentials through your deployment’s secret-management process. Check that AI Engine can reach the intended provider and that the Server can reach AI Engine.
 
-* DecisionRules Client and Server **1.26.2 or later**
-* DecisionRules AI Engine **1.3.0 or later**
+### Next Steps
 
-See the complete [AI Engine compatibility table](../../decisionrules-applications/decisionrules-ai-engine.md#version-compatibility).
-
-#### Configure an AI Provider
-
-Provider configuration can be defined at these levels:
-
-* **Organization level**
-* **Environment level**
-* **AI Engine application level**
-
-The first available configuration is used in this order:
-
-1. Organization level
-2. Environment level
-3. AI Engine application level
-
-This allows a shared configuration to be defined for an organization while still providing environment- and application-level fallbacks.
-
-#### Next Steps
-
-Use the page matching the configuration level you want to manage:
-
-* **Organization:** [Define AI Provider](define-ai-provider.md)
-* **Environment:** [AI Assistant Provider](../../environment/ai-assistant-provider.md)
-* **AI Engine application:** [DecisionRules AI Engine](../../decisionrules-applications/decisionrules-ai-engine.md)
-
-After setup, verify that the Client and Server can reach AI Engine and that AI Engine can reach the configured provider and DecisionRules Distribution Server.
+Check that `GET /health-check` returns `status: ok` and the expected AI Engine version. Send a request from AI Assistant under the intended Space Role. If Space Versioning is enabled, switch to an editable draft before testing a write. Select **Ask for approval**, approve a small test change, and confirm the result in chat and on the saved rule. Use the [AI Engine deployment guide](../../decisionrules-applications/decisionrules-ai-engine.md) for the container and verification steps.

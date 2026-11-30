@@ -4,17 +4,15 @@ description: Design and Build a Complete Process with AI
 
 # Design and Build a Complete Process
 
+The steps below show DecisionRules **1.28.1** with AI Engine **1.5.0**. See the [compatibility matrix](../../decisionrules-applications/applications-compability-matrix.md) for other versions.
+
 Process Architect turns a business requirement into a reviewed set of DecisionRules resources. It can plan and generate Decision Tables, Lookup Tables, Scripting Rules, optional subflows, and the main Decision Flow that connects them.
 
 **Availability:** Rules List
 
-{% hint style="info" %}
-Process Architect requires DecisionRules App **1.26.2 or later** and AI Engine **1.3.0 or later** in self-hosted deployments.
-{% endhint %}
-
 The generated process is delivered as a folder containing rules and Decision Flows. A process is not a separate rule type.
 
-### When to Use Process Architect
+## When to Use Process Architect
 
 Use Process Architect when the business outcome requires multiple rule resources and their orchestration.
 
@@ -25,9 +23,9 @@ Use a specialized architect instead when the required result is only:
 * One Lookup Table
 * One Decision Flow, especially over rules that already exist
 
-### Describe the Process
+## Describe the Process
 
-Open AI Assistant on the **Rules List**, select **Process Architect**, and describe the complete business outcome.
+Open AI Assistant from the **Rules List** and describe the complete outcome. You can also select **Plan Process** from [Skills](../skills-and-permissions.md).
 
 Include:
 
@@ -40,7 +38,11 @@ Include:
 * Existing rules that may be reused
 * Important examples and edge cases
 
-#### Prompt Example
+The screenshots use a small example you can try.
+
+> Plan a Parcel Dispatch process. Accept `weightKg` and return `route`. Use a Decision Table to classify parcels as `Standard` up to 2 kg or `Heavy` above 2 kg, and a Decision Flow to call the table and return the route.
+
+### Prompt Example
 
 > Build a small-business loan decision process.
 >
@@ -50,96 +52,72 @@ Include:
 
 If a core policy is missing, Process Architect asks a clarification question before proposing or continuing the plan.
 
-### Review the Plan
+## Review the Plan
 
-Process Architect does not start by creating resources. It first displays an ordered plan that can contain:
+The Assistant proposes an ordered plan before it builds the rules. Open each step to read its responsibility, inputs, outputs, and dependencies. Use **Edit plan** to change editable descriptions, instructions, or input and output fields. Select **Save** to return to the updated plan in chat. For a structural change, such as adding a separate decision or reusing a different rule, explain what you want in chat and review the resulting plan.
 
-* Decision Tables for reviewable business conditions and outcomes
-* Lookup Tables for fixed reference data
-* Scripting Rules when a concrete procedural capability is required
-* Optional Decision Flow subflows
-* A final Decision Flow that connects the process
+![Parcel Dispatch process plan in chat with its decision table and flow steps expanded](../../.gitbook/assets/aia-1.28.1-full-process-plan.png)
 
-<figure><img src="../../.gitbook/assets/image (440).png" alt="Process Architect plan containing several DecisionRules resource types"><figcaption><p>Review every planned resource and its dependencies before generation.</p></figcaption></figure>
+_Expand the planned rules to see their steps, then use Edit plan to adjust the plan or Start plan to confirm it._
 
-Each step shows its type, name, purpose, detailed assignment, and dependencies. Expand a step to review exactly what will be generated.
+![Process Architect plan editor with steps and instructions](../../.gitbook/assets/aia-128-process-plan-editor.jpg)
 
-<figure><img src="../../.gitbook/assets/image (441).png" alt=""><figcaption><p>You can review the detail of every step by expanding the step.</p></figcaption></figure>
+Check the policy and handoffs in the updated plan. Both approval modes require **Start plan** before generation.
 
-Before generation, you can:
+## Reuse an Existing Rule
 
-* Rename a step
-* Edit its purpose
-* Remove an unnecessary step
-* Enter an adjustment below the plan
-* Refine the plan with a follow-up message in chat
-* Discard the proposal
+Tell the Assistant which rule you want to reuse and which responsibility it should cover. Give the exact alias and version if you know them. Review the identity and public Input and Output Models in the plan before confirming. The Assistant checks that the reference still matches when generation starts.
 
-A refinement produces a new plan for review. Confirm the latest plan only after its inputs, outputs, dependencies, and responsibilities are correct.
+## Generate the Process
 
-### Reuse an Existing Rule
+Select **Start plan** to confirm the reviewed plan. If Space Versioning is on, you can prepare the plan on **Published** and must select an editable draft before the build starts. The build and import use that draft.
 
-For a planned Decision Table, Lookup Table, or Scripting Rule, the plan can show compatible existing rules from the selected space.
+Follow activity in the chat. The Assistant builds the rules and flows according to their dependencies. If it needs a business decision, it pauses the relevant step and asks a question in the conversation.
 
-A candidate must match the planned rule type and public Input and Output Models. Its name or description must also plausibly match the planned responsibility.
+### Answer a Clarification During Generation
 
-Reuse is never automatic. The selector starts with **Create a new rule**. When you select a candidate, the plan shows its exact alias, version, and status. The same identity and compatibility are checked again when generation starts.
+Answer the question in chat and select **Continue generation** if shown. Completed steps are retained and the dependent work uses your answer.
 
-{% hint style="warning" %}
-Review the selected alias, version, status, and behavior. Candidate ordering does not indicate that a rule is selected or recommended for automatic reuse.
-{% endhint %}
+![A process pauses to ask for the maximum discount percentage and offers Continue generation](../../.gitbook/assets/aia-1.28.1-process-clarification.jpg)
 
-### Generate the Process
+_In this separate example, enter the missing business value and select Continue generation._
 
-Select **Generate process** after reviewing the plan.
+### Retry a Failed Step
 
-Process Architect generates new leaf rules first, then subflows and the main Decision Flow. The progress card shows which steps are waiting, running, generated, or reused.
+If the Assistant offers **Try again** or **Continue**, use the existing chat and draft to resume from a checkpoint when one is available. Check the outcome of any earlier write before starting again.
 
-Completed steps remain proposals during generation. No new rule or folder is added to the space at this stage.
+### Review a Split or Repair
 
-#### Answer a Clarification During Generation
+For a complex or invalid step, Process Architect may offer a focused plan adjustment or repair. Review what will change before confirming. If the change affects an already completed dependency, you may need to revise and rebuild the plan.
 
-<figure><img src="../../.gitbook/assets/image (442).png" alt="Process generation paused on a structured clarification question"><figcaption><p>Answer the missing business question, then continue from the saved progress.</p></figcaption></figure>
+## Import the Completed Process
 
-A specialist may discover that a required business decision is missing while generating one step. The process pauses on that step and displays the question.
+After generation, the Assistant has a folder of generated rules and Decision Flows ready to save.
 
-Enter the answer and select **Continue generation**. Completed steps are retained, the paused step continues from its saved progress, and later steps remain waiting until their dependencies are ready.
+| Mode                 | What happens after generation                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------- |
+| **Ask for approval** | Review and confirm importing the completed folder in the chat.                              |
+| **Approve for me**   | After the approved plan completes, the Assistant imports the eligible result automatically. |
 
-You can also return to plan editing when the missing detail requires a broader change.
+Check the import outcome in the conversation. If the import fails, use the offered recovery action. It can reuse completed generation work. If the save result is unconfirmed, check the destination before trying again.
 
-#### Retry a Failed Step
+Open the saved folder and test the process, including the reused rule versions, mappings, fallback branches, and public inputs and outputs. See [approvals, drafts, and recovery](../approvals-drafts-and-recovery.md).
 
-If a technical or structural problem stops generation, use the retry action to continue from the last safe progress point. Successfully generated and explicitly reused steps are retained instead of being generated again.
+![Ask for approval prompts before creating the Parcel Dispatch process](../../.gitbook/assets/aia-1.28.1-full-process-import.png)
 
-#### Review a Split or Repair
+_In Ask for approval, select Yes to import the completed process._
 
-If one planned Decision Table is too complex to represent reliably, the process can stop and offer **Review split**. The proposed replacement divides only the affected responsibility into smaller steps while preserving completed work. Generation continues only after you approve the revised plan.
+![Changes saved receipt with links to the imported classification table and Parcel Dispatch flow](../../.gitbook/assets/aia-1.28.1-tall-process-result.png)
 
-After repeated structural failures, **Review repair** can propose a focused representation repair for the failed step. The step's business purpose and completed upstream work remain unchanged.
+_The chat confirms the save. Select an imported rule to open and test it._
 
-Use **Rebuild whole plan** when the required correction changes completed or upstream contracts and cannot be handled safely as a localized continuation.
-
-### Import the Completed Process
-
-<figure><img src="../../.gitbook/assets/image (443).png" alt=""><figcaption></figcaption></figure>
-
-When every step is ready, the Assistant prepares one folder proposal. Generated Decision Flows are automatically arranged before persistence.
-
-Review the completed result and select **Import process**. This is the action that writes the generated folder and resources to the selected space.
-
-If import fails, the completed proposal remains available so the import can be retried without generating the process again.
-
-{% hint style="warning" %}
-After import, open and test every generated rule and Decision Flow. Verify reused rule versions, mappings, branches, public Input and Output Models, and representative end-to-end scenarios before publishing the process.
-{% endhint %}
-
-### Stop or Discard Work
+## Stop or Discard Work
 
 You can stop an active generation or discard a plan that has not been imported. Stopping or discarding proposal work does not delete existing reusable rules and does not import generated resources.
 
 Only one unfinished process can be actively reviewed or generated in the current AI Assistant context. Finish, edit, or discard it before starting another process.
 
-### Tips for Better Results
+## Tips for Better Results
 
 * Describe business responsibilities, not a preferred technical split, unless that split is a requirement.
 * State thresholds, formulas, mappings, and fallback behavior explicitly.

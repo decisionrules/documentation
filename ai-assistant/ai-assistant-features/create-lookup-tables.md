@@ -4,19 +4,15 @@ description: Create Lookup Tables with AI
 
 # Create Lookup Tables
 
+The steps below show DecisionRules **1.28.1** with AI Engine **1.5.0**. See the [compatibility matrix](../../decisionrules-applications/applications-compability-matrix.md) for other versions.
+
 Lookup Table Architect creates a new Lookup Table from written, human-readable instructions on the **Rules List**.
 
 A Lookup Table stores fixed reference data. One primary key identifies each row, and the remaining columns contain values that can be retrieved. Common examples include product catalogs, country information, price references, customer classifications, and configuration values.
 
 Unlike a Decision Table, a Lookup Table does not evaluate conditions or apply if-then policy.
 
-{% hint style="info" %}
-The structured clarification improvements described on this page require DecisionRules App **1.26.2 or later** and AI Engine **1.3.0 or later** in self-hosted deployments.
-{% endhint %}
-
-<figure><img src="../../.gitbook/assets/lookup-table-create.png" alt="Creating a Lookup Table with Lookup Table Architect"><figcaption><p>Describe the primary key, columns, and reference rows in AI Assistant.</p></figcaption></figure>
-
-### What to Include in the Prompt
+## What to Include in the Prompt
 
 Describe:
 
@@ -27,31 +23,31 @@ Describe:
 
 You do not need to define Input and Output Model properties. The Assistant prepares the structure required to query the Lookup Table.
 
-Provide authoritative reference values instead of asking the Assistant to invent them. For large datasets, create the structure first and then use CSV or XLSX import.
+Provide authoritative reference values instead of asking the Assistant to invent them. For bulk rows, create the structure and use **Import CSV Data** in the Lookup Table editor. To import an XLSX rule version, use the [Lookup Table import workflow](../../rules/lookup-table/).
 
-### Create a Lookup Table
+## Create a Lookup Table
 
-1. Open the **Rules List**.
-2. Open **AI Assistant**.
-3. Select **Lookup Table Architect**, or clearly request a Lookup Table.
-4. Describe the columns, rows, and primary key.
-5. Answer any clarification question.
-6. Review the generated proposal.
-7. Select **Import Rule**.
+1. Open **AI Assistant** from the **Rules List**. Select **Generate Lookup Table** under [Skills](../skills-and-permissions.md) or describe the table in chat.
+2. Supply the key, columns, and reference rows. For example, ask for a table called Country Delivery Zones with `countryCode` as its key and `zone` as the result. Use the rows CZ → Central, ES → South, and PT → South.
+3. Choose an editable draft if prompted. In **Ask for approval**, check the proposed write and confirm it in chat. See [Approvals, Drafts, and Recovery](../approvals-drafts-and-recovery.md).
 
-The Lookup Table is not created until you select **Import Rule**. After import, DecisionRules opens the new table so you can inspect and edit it normally.
+![AI Assistant asks for permission to create a Lookup Table from country-to-zone mappings](../../.gitbook/assets/aia-1.28.1-lookup-request.jpg)
 
-<figure><img src="../../.gitbook/assets/lookup-table-preview.png" alt="Generated Lookup Table proposal ready for review"><figcaption><p>Review the generated Lookup Table before selecting Import Rule.</p></figcaption></figure>
+4. After **Changes saved**, open the table from the result. Verify known keys and values, such as CZ → Central and PT → South.
 
-### Clarification Questions
+![Saved Lookup Table with countryCode as the key, zone values, and the Changes saved receipt in chat](../../.gitbook/assets/aia-1.28.1-lookup-result.jpg)
 
-When essential data is missing, the Assistant asks for it instead of choosing a key or inventing reference values. The clarification can present suitable options together with a free-form answer.
+_The saved example uses the same country-to-zone mappings in a table named Delivery Zones._
+
+## Clarification Questions
+
+The Assistant may ask for essential data, such as a primary key or missing reference values. The clarification can present suitable options together with a free-form answer.
 
 The Assistant may ask which field is the primary key, which columns are required, or whether missing mappings should be added before generation continues.
 
-### Prompt Examples
+## Prompt Examples
 
-#### Country Reference Data
+### Country Reference Data
 
 > Create a Lookup Table containing country information. Use `countryCode` as the primary key and include `countryName`, `currency`, and `region`.
 >
@@ -59,7 +55,7 @@ The Assistant may ask which field is the primary key, which columns are required
 > * US, United States, USD, North America
 > * JP, Japan, JPY, Asia
 
-#### Product Pricing
+### Product Pricing
 
 > Create a product pricing Lookup Table. Use `productCode` as the primary key and include `productName`, `category`, and `price`.
 >
@@ -67,7 +63,7 @@ The Assistant may ask which field is the primary key, which columns are required
 > * SKU-002, Gadget Plus, Electronics, 49.99
 > * SKU-003, Tool Basic, Hardware, 15.00
 
-### Tips for Better Results
+## Tips for Better Results
 
 * Identify exactly one primary-key column.
 * Ensure every primary-key value is unique and non-empty.
@@ -75,18 +71,10 @@ The Assistant may ask which field is the primary key, which columns are required
 * Use consistent number, date, code, and text formats.
 * Attach a supported file when the reference data already exists in a document or spreadsheet.
 
-{% hint style="info" %}
-Every Lookup Table must have exactly one primary key. Its values must be unique and cannot be empty.
-{% endhint %}
-
-### Lookup Table or Decision Table?
+## Lookup Table or Decision Table?
 
 Use a **Lookup Table** when one key retrieves fixed reference values, such as a currency by country code or a price by product ID.
 
 Use a **Decision Table** when the result depends on conditions or business policy, such as approving an application or selecting a discount.
 
 Read [Lookup Table](../../rules/lookup-table/) for the underlying rule behavior.
-
-{% hint style="warning" %}
-Lookup Table Architect creates new Lookup Tables. It does not currently edit existing Lookup Tables through AI Assistant.
-{% endhint %}

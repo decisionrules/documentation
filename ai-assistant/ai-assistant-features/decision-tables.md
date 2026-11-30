@@ -4,7 +4,7 @@ description: Create and update Decision Tables with AI
 
 # Create and Edit Decision Tables
 
-## Create and Edit Decision Tables
+The steps below show DecisionRules **1.28.1** with AI Engine **1.5.0**. See the [compatibility matrix](../../decisionrules-applications/applications-compability-matrix.md) for other versions.
 
 Decision Table Architect can create a new Decision Table or prepare targeted changes to a table that is already open.
 
@@ -13,19 +13,13 @@ Decision Table Architect can create a new Decision Table or prepare targeted cha
 | Create a Decision Table | Rules List            |
 | Edit a Decision Table   | Decision Table Detail |
 
-{% hint style="info" %}
-AI-assisted Decision Table editing requires DecisionRules App **1.26.1 or later** and AI Engine **1.2.0 or later**. Structured clarification, staged generation, requirements review, and process routing require App **1.26.2 or later** and AI Engine **1.3.0 or later**.
-{% endhint %}
+## Create a Decision Table
 
-### Create a Decision Table
+Open AI Assistant from the **Rules List** and describe the business decision you want to automate. You can also search [Skills](../skills-and-permissions.md) for **Generate Decision Table**.
 
-<figure><img src="../../.gitbook/assets/image (430).png" alt="Creating a Decision Table from AI Assistant on the Rules List"><figcaption><p>Describe the decision and review the generated Decision Table before importing it.</p></figcaption></figure>
+The Assistant first identifies the public inputs, outputs, and required decision behavior. It generates and validates the table before preparing the save action.
 
-Open AI Assistant from the **Rules List**, select **Decision Table Architect**, and describe the business decision you want to automate.
-
-The Assistant first identifies the public inputs, outputs, and required decision behavior. It then creates and validates the table before presenting it for review.
-
-#### What to Include in Your Prompt
+### What to Include in Your Prompt
 
 For the best result, describe:
 
@@ -41,13 +35,13 @@ You do not need to describe the physical column or row structure. The Assistant 
 
 You can also attach a supported policy, specification, or spreadsheet and explain which content should be represented by the table.
 
-#### Clarification Questions
+### Clarification Questions
 
-If a core business choice is missing, the Assistant asks for it instead of silently inventing a threshold, formula, outcome, or fallback. A clarification can contain selectable options and an optional free-form answer.
+The Assistant may ask about missing business choices, such as a threshold, formula, outcome, or fallback. A clarification can contain selectable options and an optional free-form answer.
 
 Answer the question in the same chat to continue the current request.
 
-#### Creation Examples
+### Creation Examples
 
 **Loan Application Evaluation**
 
@@ -70,7 +64,7 @@ Answer the question in the same chat to continue the current request.
 >
 > Output: `riskLevel`
 
-#### Generation and Requirements Review
+### Generation and Requirements Review
 
 The progress shown in AI Assistant can include:
 
@@ -79,29 +73,27 @@ The progress shown in AI Assistant can include:
 3. Reviewing requirements coverage
 4. Improving the draft when necessary
 5. Validating the table structure
-6. Preparing the preview
+6. Preparing the result for review or saving
 
-The requirements review checks whether the generated table represents the requested business behavior. A result that still cannot be represented reliably is not offered for import.
+The requirements review checks whether the generated table represents the requested business behavior. If the Assistant cannot validate the result, review the explanation and clarify the requested behavior before trying again.
 
 If the request actually requires several rules and their orchestration, the Assistant can recommend [Process Architect](design-and-build-a-complete-process.md). This keeps each business decision reviewable instead of forcing a complete process into one table.
 
-#### Import the Table
+### Review and save the table
 
-When the proposal is ready, review its summary and select **Import Rule**. DecisionRules creates the rule and opens it in the editor.
+With **Ask for approval**, review the proposed write in chat and confirm it before saving. With **Approve for me**, eligible changes are saved automatically. In a versioned Space, choose an editable draft when prompted. Read the outcome in chat to see what was saved. Open the saved table from the result when a link is available. Test the requested outcomes, including boundary and fallback cases, before publishing. See [approvals, drafts, and recovery](../approvals-drafts-and-recovery.md).
 
-The table is not created until you select **Import Rule**.
+> Create a Decision Table named Shipping Class. Use `weightKg` as the input and `shippingClass` as the output. Return `Standard` for 0–2 kg inclusive and `Heavy` above 2 kg.
 
-{% hint style="warning" %}
-Review and test AI-generated logic before saving or publishing it.
-{% endhint %}
+![AI Assistant proposes creating a shipping-class Decision Table from a weight-based prompt](../../.gitbook/assets/aia-1.28.1-decision-request.jpg)
 
-### Edit an Existing Decision Table
+_With Ask for approval, review the proposed rule type and confirm creation in chat._
 
-<figure><img src="../../.gitbook/assets/image (431).png" alt="AI Assistant proposal for editing an existing Decision Table"><figcaption><p>Review the highlighted Decision Table changes before applying them.</p></figcaption></figure>
+## Edit an Existing Decision Table
 
-Open the Decision Table you want to change and describe the update in AI Assistant. The Assistant uses the complete current table as context and displays a proposal inside the editor. It does not save the proposal automatically.
+Open the Decision Table you want to change and describe the update in AI Assistant. The Assistant uses the current table and any selected cells. The approval and save outcome appear in the conversation.
 
-#### Editing Examples
+### Editing Examples
 
 > Change the approval threshold from 5,000 to 7,500.
 
@@ -117,7 +109,7 @@ Open the Decision Table you want to change and describe the update in AI Assista
 
 > Use the current Test Bench input to update the matching row.
 
-#### Select Cells for Additional Context
+### Select Cells for Additional Context
 
 Before entering the prompt, select a cell or range of cells in the Decision Table. The selection is sent as additional context for requests such as:
 
@@ -129,7 +121,7 @@ Before entering the prompt, select a cell or range of cells in the Decision Tabl
 
 The Assistant can also use the current Test Bench input and output when the request refers to tested values or the row that produced a result.
 
-#### Supported Changes
+### Supported Changes
 
 The Assistant can propose changes involving:
 
@@ -140,46 +132,21 @@ The Assistant can propose changes involving:
 * Adding or removing Input Model fields
 * Adding or removing Output Model fields
 
-Input columns remain before output columns so the result keeps a valid Decision Table structure.
+Input columns remain before output columns so the result keeps a valid Decision Table structure. You can also request a name or description change expressly.
 
-#### Review Proposed Changes
+### Review Proposed Changes
 
-Added, removed, and modified content is highlighted in the table preview. When existing values are changed, switch between **Show original** and **Show changes**.
+Check the action and the target version in chat before approving. If the proposal no longer matches the rule or instruction, decline it and describe the change again. In a versioned Space, use an editable draft.
 
-Changes to the Input Model, Output Model, or Rule Variables are also listed in the proposal summary because they may not be visible in the grid.
+After the save, open the Decision Table and check its rows, columns, models, and Rule Variables as applicable. For a cutoff changed to 3 kg, use **Test Bench** and **Run** to check both sides of the boundary, such as 3 kg → `Standard` and 4 kg → `Heavy`. If a save is unconfirmed, see [Approvals, Drafts, and Recovery](../approvals-drafts-and-recovery.md#read-the-outcome-and-resume-safely).
 
-#### Refine a Proposal
+![Decision Table editor with a request to change the weight cutoff and the pending Save changes to this rule card](../../.gitbook/assets/aia-1.28.1-decision-edit.jpg)
 
-While a proposal is pending, send another instruction to refine it. For example:
+_The current table remains open while you review the new cutoff and decide whether to save._
 
-> Keep the new row, but return `Escalate`.
+If a completed Test Run has failures, see [Investigate a failed test run](./#investigate-a-failed-test-run) for help reviewing the rule logic or expected outputs.
 
-> Apply the change only to customers from the EU.
-
-> Keep the column changes, but do not remove the Rule Variable.
-
-The revised proposal replaces the earlier pending proposal. Review it again before applying it.
-
-#### Apply, Discard, Undo, and Save
-
-After reviewing the proposal:
-
-* Select **Apply Changes** to place it in the current editor.
-* Select **Discard** to restore the table's previous state.
-* Use **Undo** to revert an applied AI proposal as one editing step.
-* Select **Save** to persist the applied changes.
-
-{% hint style="info" %}
-**Apply Changes** does not save the Decision Table. You must still select **Save**.
-{% endhint %}
-
-#### Outdated Proposals
-
-A proposal becomes outdated when the Decision Table changes after the preview was generated. Regenerate it so the change is based on the latest table state.
-
-If you navigate away while a proposal is pending, return to the original Decision Table to continue reviewing it.
-
-### Troubleshooting
+## Troubleshooting
 
 If the Assistant cannot create or edit the table:
 

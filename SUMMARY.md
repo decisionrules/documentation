@@ -39,6 +39,8 @@
 ## AI Assistant
 
 * [About AI Assistant](ai-assistant/about-ai-assistant.md)
+* [Skills and Permissions](ai-assistant/skills-and-permissions.md)
+* [Approvals, Drafts, and Recovery](ai-assistant/approvals-drafts-and-recovery.md)
 * [AI Assistant Features](ai-assistant/ai-assistant-features/README.md)
   * [Create and Edit Decision Tables](ai-assistant/ai-assistant-features/decision-tables.md)
   * [Create and Edit Scripting Rules](ai-assistant/ai-assistant-features/create-and-edit-scripting-rules.md)
@@ -290,7 +292,7 @@
 * [DecisionRules AI Engine](decisionrules-applications/decisionrules-ai-engine.md)
 * [DecisionRules License Server](decisionrules-applications/decisionrules-license-server.md)
 * [DecisionRules Distribution Server](decisionrules-applications/decisionrules-distribution-server.md)
-* [Applications Compability Matrix](decisionrules-applications/applications-compability-matrix.md)
+* [Applications Compatibility Matrix](decisionrules-applications/applications-compability-matrix.md)
 
 ## Integrations
 
