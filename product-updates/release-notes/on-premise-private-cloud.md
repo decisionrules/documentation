@@ -11,6 +11,14 @@ Here you can find the release notes for the on-premise & private cloud versions 
 
 ## On-Premise / Private Cloud
 
+### Version 1.28.1 - 12/2026
+
+* **AI Assistant Skills and rule previews.** Choose a Skill to explain a rule, turn a rate sheet into a lookup table, or draft a decision table. Review additions and removals before applying a change. In versioned spaces, choose the draft you want to edit.
+* **Editable process plans.** Review the proposed steps, change their instructions and save the plan. When you are ready, generate the rules and review the proposed import.
+* **Fix with AI.** After a failed test, choose whether to revise the rule or update the expected result.
+* **MCP tools.** Search a folder and its subfolders, validate a proposed rule, or add a revision comment when your connection has write access.
+* **Docker versions.** Use Client and Server `1.28.1.0` together. For AI Assistant features, pair them with AI Engine `1.5.0.0`. Reviewed edits to existing rules in versioned spaces require MongoDB transaction support.
+
 ### Version 1.28.0 - 11/2026
 
 * **Space Versioning** - Change the rules of a space through draft revisions, review and approval, and publish them when they are ready. Compare revisions rule by rule, roll back to an earlier revision, and point integrations at revisions by name with revision tags. Space Versioning is available when your licence includes it; new organization spaces are then versioned from the start. Read the [Space Version Control](../../space/space-version-control/) section.
@@ -39,7 +47,7 @@ Here you can find the release notes for the on-premise & private cloud versions 
 
 * **Two-factor authentication (2FA)** - Protect email-and-password sign-ins with a code from an authenticator app. Enable personal 2FA in **Profile → Settings**. See Two-factor authentication.
 * **Environment Settings** - Environment Managers can configure environment SSO and allowed email domains directly in **Environment → Settings**. See Environment Settings, including the recommended setup workflows.
-* **Users management** - View whether users have a password and 2FA configured, and reset a user's 2FA to help restore access.&#x20;
+* **Users management** - View whether users have a password and 2FA configured, and reset a user's 2FA to help restore access.
 * **Session security** - Improved invalidation of existing sessions after password changes, password resets, and changes to 2FA or environment authentication settings.
 * **Error response headers** - Error responses no longer include `X-Error-Code` or `X-Overwrite-Error-Code`. **Integrations that rely on these headers need to be updated.**
 * **Folder deep links** — Users can copy or open a direct link to a Space or folder and land on the focused folder tree
@@ -138,7 +146,7 @@ Here you can find the release notes for the on-premise & private cloud versions 
 * Added new RAW\_VALUE function: returns the input value without auto-casting, preserving the original data type. More details and examples in [list of Data functions](../../rules/data-types-and-functions/operators/functions/data.md#keep-the-same-type-without-auto-casting-raw_value).
 * New API endpoint for statistics. More details can be found [here](../../api/management-api.md#statistics).
 * Solver accepts any Execution Strategy - fallback to Standard strategy if invalid strategy is used. See the latest strategy information [here](../../rules/common-rule-features/execution-strategy.md).
-* Support for cloning specific [historical version](../../rules/common-rule-features/rule-history.md) of rule.&#x20;
+* Support for cloning specific [historical version](../../rules/common-rule-features/rule-history.md) of rule.
 * Info and Help - added possibility to create a report file with recent errors
 * Minor bug and UI fixes
 
@@ -192,8 +200,8 @@ We’ve prepared a [dedicated page](../major-updates/changes-in-version-1.21.2-0
 
 ### Version 1.20.4 - 8/2025 <a href="#version-1.20.4-8-2025" id="version-1.20.4-8-2025"></a>
 
-* New endpoint added to the Management API for **creating a new version of an existing rule** – see details: [https://app.gitbook.com/o/-MN4G-7P\_ExsN1x1n9Mp/s/-MN4F4-qybg8XDATvios/api/management-api#create-new-rule-version](https://app.gitbook.com/o/-MN4G-7P_ExsN1x1n9Mp/s/-MN4F4-qybg8XDATvios/api/management-api#create-new-rule-version "mention")​
-* **New TEXT function**: Converts any input (number, string, object) into text, simplifying text creation without the need for other functions ([read more](https://app.gitbook.com/o/-MN4G-7P_ExsN1x1n9Mp/s/-MN4F4-qybg8XDATvios/rules/data-types-and-functions/operators/functions/text#text-text))
+* New endpoint added to the Management API for **creating a new version of an existing rule** – see details: [#create-new-rule-version](../../api/management-api.md#create-new-rule-version "mention")​
+* **New TEXT function**: Converts any input (number, string, object) into text, simplifying text creation without the need for other functions ([read more](../../rules/data-types-and-functions/operators/functions/text.md#text-text))
 * **Improved folder and rule filtering**: Filter by latest version, hide published, hide pending, or filter by rule type
 * **Decision Table update**: Condition cells now support empty values
 * Minor bug fixes
@@ -256,7 +264,7 @@ We’ve prepared a [dedicated page](../major-updates/changes-in-version-1.21.2-0
 
 ### Version 1.19.2 - 11/2024
 
-* Improving the usage of Redis when solving rules.&#x20;
+* Improving the usage of Redis when solving rules.
 * Added support for Redis cluster mode. This mode can be enabled using an environment variable: REDIS\_MODE. More information can be found here: [https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/redis-cluster-modes-enabled-and-disabled.html](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/redis-cluster-modes-enabled-and-disabled.html)
 * Added support for Redis read replicas. It is now possible to specify a Redis connection string for write replicas and read replicas. Connections for write replicas use an existing environment variable: REDIS\_URL. A new environment variable has been created for read replica connections: READER\_REDIS\_URL.
 * Added a new option to specify a Redis TLS certificate using a file path. This is possible using the new environment variable: REDIS\_CACERT\_PATH.
@@ -445,9 +453,9 @@ We’ve prepared a [dedicated page](../major-updates/changes-in-version-1.21.2-0
 * Bugfix in getting right limits when saving RuleFlow.
 * Bugfix with invite users into space. Now is validation case insensitive.
 * Bugfix debug data on DecisionTree
-* Bugfix defining and solving RuleFlow&#x20;
-* Bugfix invitations Bugfix import rules from xslx and csv Improve function validation&#x20;
-* Added ROUNDE DecisionRules function that rounds number to even&#x20;
+* Bugfix defining and solving RuleFlow
+* Bugfix invitations Bugfix import rules from xslx and csv Improve function validation
+* Added ROUNDE DecisionRules function that rounds number to even
 * Fix docker image vulnerabilities
 
 ### Version 1.12.0 - 10/2022
@@ -462,26 +470,26 @@ We’ve prepared a [dedicated page](../major-updates/changes-in-version-1.21.2-0
 
 ### Version 1.11.0 - 9/2022
 
-* minor bug fixes&#x20;
-* fixed buggy date functions added&#x20;
-* enhanced DecisionRules table function validations&#x20;
+* minor bug fixes
+* fixed buggy date functions added
+* enhanced DecisionRules table function validations
 * added option to omit quotes on simple strings, complex string expressions (more than 2 words or string containing special characters \[+,-,_,/]) still needs quotes on the start and on the end._
-* _added support for arithmetic operations (_,-,/,+,%) in functions (1+1).&#x20;
-* functions SUM, AVG, MIN, MAX, COUNT, MEDIAN, CONCAT, CONCAT\_WS, AND, OR now can accept array as parameter. functions EQ and NEQ now accepts arrays and objects.&#x20;
-* improved DecisionTable performance on big rules.&#x20;
-* added new functions hinting in DecisionRules tables, trees and SccriptingRules new HTTP functions that can be called within DecisionTable or DecisionTree and perform basic HTTP calls with methods as GET, POST, PUT, PATCH, DELETE.  Documentation page: [integration-functions.md](../../rules/data-types-and-functions/operators/functions/integration-functions.md "mention")
+* _added support for arithmetic operations (_,-,/,+,%) in functions (1+1).
+* functions SUM, AVG, MIN, MAX, COUNT, MEDIAN, CONCAT, CONCAT\_WS, AND, OR now can accept array as parameter. functions EQ and NEQ now accepts arrays and objects.
+* improved DecisionTable performance on big rules.
+* added new functions hinting in DecisionRules tables, trees and SccriptingRules new HTTP functions that can be called within DecisionTable or DecisionTree and perform basic HTTP calls with methods as GET, POST, PUT, PATCH, DELETE. Documentation page: [integration-functions.md](../../rules/data-types-and-functions/operators/functions/integration-functions.md "mention")
 * new SOLVE functions that can perform solving of other rules within DecisionTable, DecisionTrees and ScriptingRules. Documentation page: [integration-functions.md](../../rules/data-types-and-functions/operators/functions/integration-functions.md "mention")
 
 <figure><img src="../../.gitbook/assets/image (2) (2) (1).png" alt="DecisionTable with HTTP and SOLVE methods implemented"><figcaption><p>DecisionTable with HTTP and SOLVE methods implemented</p></figcaption></figure>
 
-* enhanced functions editor for DecisionTable and DecisionTrees&#x20;
-* enhanced visuals of DecisionTable&#x20;
-* enhanced visuals of DecisionRules dashboard panel&#x20;
-* Added possibility to perform an offline invitation to the space.&#x20;
-* fixed bug with DecisionTable filter&#x20;
-* fixed bug with moving rules to another space&#x20;
-* support of async/await in ScriptingRules&#x20;
-* added RE function that creates ReGex expresion.&#x20;
+* enhanced functions editor for DecisionTable and DecisionTrees
+* enhanced visuals of DecisionTable
+* enhanced visuals of DecisionRules dashboard panel
+* Added possibility to perform an offline invitation to the space.
+* fixed bug with DecisionTable filter
+* fixed bug with moving rules to another space
+* support of async/await in ScriptingRules
+* added RE function that creates ReGex expresion.
 * added TEST, MATCH, REPLACE, SPLIT that accepts RE functions as arguments
 
 ### Version 1.10.0 - 8/2022
@@ -541,14 +549,14 @@ Click here to learn more about [Audit Logging](../../business-intelligence/audit
 
 ### Version 1.8.0 - 6/2022
 
-#### Decision Trees  <mark style="color:purple;">BETA</mark>
+#### Decision Trees <mark style="color:purple;">BETA</mark>
 
-Brand new way to express your business rules. You can use IF, THEN, ELSE, CONDITIONS and RESULTS elements.  Everything is draggable! You can use Decision Trees with current Solver API, so you don't have to make integration changes. Decision Trees also works with Scripting rules and RuleFlow and of course Decision Trees are supported in [Management API](../../api/management-api.md) and [new SDKs](https://app.gitbook.com/s/-MN4F4-qybg8XDATvios/integrations)
+Brand new way to express your business rules. You can use IF, THEN, ELSE, CONDITIONS and RESULTS elements. Everything is draggable! You can use Decision Trees with current Solver API, so you don't have to make integration changes. Decision Trees also works with Scripting rules and RuleFlow and of course Decision Trees are supported in [Management API](../../api/management-api.md) and [new SDKs](https://app.gitbook.com/s/-MN4F4-qybg8XDATvios/integrations)
 
 * Redesigned app layout to better match current corporate design
 * Generate PDF from Decision Tree
 * New option to log in via Microsoft account
-* Rules sorting  according name and last user attributes
+* Rules sorting according name and last user attributes
 * Preset Values in Test Bench
 * Clear Debug console
 * Minor bug fixes
@@ -594,8 +602,6 @@ Brand new way to express your business rules. You can use IF, THEN, ELSE, CONDIT
 * New Login / Register / SSO Forms
 * New [Evaluate All strategy](../../rules/common-rule-features/execution-strategy.md) for decision tables
 * Minor bug fix
-
-
 
 ### Version 1.5.0 - 01/2022
 

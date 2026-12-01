@@ -7,6 +7,15 @@ coverY: -882.1114369501468
 
 # Public Cloud
 
+### Version 1.28.1 - 11/2026
+
+* **AI Assistant Skills help you turn a policy into a rule.** Open Skills in the chat to find a task available in your space. Ask the assistant to explain an existing rule, turn a rate sheet into a lookup table, or draft a decision table from a policy. You can refine the request before sending it and answer follow-up questions in the same conversation.
+* **Rule previews show what will change before you save.** Compare a proposed edit with the saved rule, then accept or decline it. If someone edits the rule in the meantime, approving the older proposal preserves their newer changes. You can also review an assistant-generated decision table for import even when it has no tags.
+* **Process plans can be edited before the rules are built.** Ask the assistant to break a policy into steps, open **Edit Plan** to revise a step’s instructions, and save the plan for later. When you’re ready, confirm the plan, generate the rules, and review the proposed import.
+* **Fix with AI lets you choose what to repair after a failed test.** If the expected result is correct, ask the assistant to fix the rule and keep the test cases intact. If the rule already returns the right business outcome, review a change to the failed expectation while keeping the rule and test inputs intact.
+* **Connected AI tools can find and review rules in your space.** Open the Model Context Protocol (MCP) connection guide for ChatGPT, Claude, Claude Code, or Codex. From a connected tool, search a folder and its subfolders, check which rules a specific version depends on, or validate a proposed rule before saving it. With write access, you can also leave a comment on a draft revision.
+* **Chats in versioned spaces stay linked to their original revision.** You can read a conversation from another revision. **To continue it or approve a pending change, switch back to its original revision. If the chat predates Space Versioning and has no revision, start a new chat.**
+
 ### Version 1.28.0 - 11/2026
 
 * **Space Versioning** - Change the rules of a space through draft revisions, review and approval, and publish them when they are ready. Compare revisions rule by rule, roll back to an earlier revision, and point integrations at revisions by name with revision tags. Space Versioning is an add-on: it is included in the trial, and our sales team can add it to your account. New organization spaces of an account that has it are versioned from the start. Read the [Space Version Control](../../space/space-version-control/) section.
@@ -30,7 +39,7 @@ coverY: -882.1114369501468
 
 ### Version 1.27.1 - 10/2026
 
-* **AERO (v2) Solver API** — New solver version. Backwards compatible, faster. Read more [here](../../api/rule-solver-api/rule-solver-api.md).&#x20;
+* **AERO (v2) Solver API** — New solver version. Backwards compatible, faster. Read more [here](../../api/rule-solver-api/rule-solver-api.md).
 * **Two-factor authentication (2FA)** - Protect email-and-password sign-ins with a code from an authenticator app. Enable personal 2FA in **Profile → Settings**. See Two-factor authentication.
 * **Session security** - Improved invalidation of existing sessions after password changes, password resets, and changes to 2FA.
 * **Error response headers** - Error responses no longer include `X-Error-Code` or `X-Overwrite-Error-Code`. **Integrations that rely on these headers need to be updated.**
@@ -106,7 +115,7 @@ coverY: -882.1114369501468
 
 ### Version 1.24.0 - 2/2026
 
-* AI Assistant -  AI Assistant is now available on the rules list and the Decision Table detail. It can answer general questions, create Decision Table, and it has a new set of skills helping with the Decision Table creation and testing. For more details see the [About AI Assistant](../../ai-assistant/about-ai-assistant.md) page.
+* AI Assistant - AI Assistant is now available on the rules list and the Decision Table detail. It can answer general questions, create Decision Table, and it has a new set of skills helping with the Decision Table creation and testing. For more details see the [About AI Assistant](../../ai-assistant/about-ai-assistant.md) page.
 * Improved UX when importing rules - you can now **drop files** straight to the folder structure.
 * Improved rules list - we now support sorting by last updated timestamp.
 * Small improvements in Lookup Tables
@@ -123,8 +132,6 @@ coverY: -882.1114369501468
 
 ![](<../../.gitbook/assets/eu-funding-black.DWDgTPff_nP4qC (2).webp>)
 
-
-
 ### Version 1.23.0 - 11/2025
 
 * [Lookup Tables](../../rules/lookup-table/). New type of rule enabling to store and query lookup tables with optimized performance and easier editing when compared to Decision Tables. Also allows to define Decision Table valid values by a Lookup Table.
@@ -135,13 +142,11 @@ coverY: -882.1114369501468
 
 ![](<../../.gitbook/assets/eu-funding-black.DWDgTPff_nP4qC (2).webp>)
 
-
-
 ### Version 1.22.0 - 11/2025
 
 * New API endpoint for statistics. More details can be found [here](../../api/management-api.md#statistics).
 * Solver accepts any Execution Strategy - fallback to Standard strategy if invalid strategy is used. See the latest strategy information [here](../../rules/common-rule-features/execution-strategy.md).
-* Support for cloning specific [historical version](../../rules/common-rule-features/rule-history.md) of rule.&#x20;
+* Support for cloning specific [historical version](../../rules/common-rule-features/rule-history.md) of rule.
 * Info and Help - added possibility to create a report file with recent errors
 * Minor bug and UI fixes
 
@@ -241,15 +246,13 @@ We’ve prepared a [dedicated page](../major-updates/changes-in-version-1.21.2-0
 * New AI Assistant — see the [AI Assistant](https://app.gitbook.com/s/-MN4F4-qybg8XDATvios/ai-assistant) docs
 * Major app redesign — read more on a [1.20.0 dedicated page](../major-updates/changes-in-version-1.20.0-4-2025.md)
 * Reorganization of Documentation — if you are reading this, you are in version 2 of the Docs. You can switch to version 1 in the top of the menu.
-*   Fix of typo in Workflow Switch element — the former expression "loosing cases" was corrected to "losing cases".  **Note that this fix involves a small change in behavior.**
-
-
+*   Fix of typo in Workflow Switch element — the former expression "loosing cases" was corrected to "losing cases". **Note that this fix involves a small change in behavior.**
 
     <div align="left"><figure><img src="../../.gitbook/assets/FinancovanoEU.png" alt="" width="188"><figcaption></figcaption></figure></div>
 
 ### Version 1.19.5 - 2/2025
 
-* Improvements to On-Premise performance&#x20;
+* Improvements to On-Premise performance
 * New NUMHASH in Decision Tables and Decision Trees
 * Captcha bug fix
 * Other minor bug fixes
@@ -307,8 +310,8 @@ We’ve prepared a [dedicated page](../major-updates/changes-in-version-1.21.2-0
 ### Version 1.18.3 - 07/2024
 
 * Brand new plans
-  * In response to the needs of our customers, we have prepared new plans.&#x20;
-  * &#x20;If you are a customer and have already purchased a plan, your old plan remains the same. In case you need to upgrade/downgrade, you can choose from our new tariffs.
+  * In response to the needs of our customers, we have prepared new plans.
+  * If you are a customer and have already purchased a plan, your old plan remains the same. In case you need to upgrade/downgrade, you can choose from our new tariffs.
 * New trial logic
   * We offer a free trial for 10 days with the Business plan.
   * At the end of the free trial, the account will be converted to the Starter+ plan for 10 days. After this period, the account will be transferred to our free Starter plan.
@@ -344,7 +347,7 @@ We’ve prepared a [dedicated page](../major-updates/changes-in-version-1.21.2-0
 
 ### Version 1.17.5 - 03/2024
 
-* Discount codes&#x20;
+* Discount codes
   * Feature that allows new users to purchase a plan at a discounted price using a promo code
 * Console logs
   * Refactored creating and saving console logs
@@ -388,7 +391,7 @@ We’ve prepared a [dedicated page](../major-updates/changes-in-version-1.21.2-0
 
 ### Version 1.16.4.1 - 11/2023
 
-* **Minor change in billing  -** When the plan is changed, the customer is charged immediately and also receives an invoice immediately
+* **Minor change in billing -** When the plan is changed, the customer is charged immediately and also receives an invoice immediately
 
 ### Version 1.16.4 - 9/2023
 
@@ -442,7 +445,7 @@ We’ve prepared a [dedicated page](../major-updates/changes-in-version-1.21.2-0
 
 * Columns of Decision Tables are now resizable! Drag and drop the edges of column headers to resize their corresponding columns.
 * Improved the search functionality of Decision Tables.
-* Decision Tables now remember your scroll position and automatically scroll there when you refresh the application or leave and re-enter the table.&#x20;
+* Decision Tables now remember your scroll position and automatically scroll there when you refresh the application or leave and re-enter the table.
 * Minor bug fixes.
 
 ### Version 1.15.1 - 4/2023
@@ -519,9 +522,9 @@ We’ve prepared a [dedicated page](../major-updates/changes-in-version-1.21.2-0
 * Bugfix in getting right limits when saving RuleFlow.
 * Bugfix with invite users into space. Now is validation case insensitive.
 * Bugfix debug data on DecisionTree
-* Bugfix defining and solving RuleFlow&#x20;
-* Bugfix invitations Bugfix import rules from xslx and csv Improve function validation&#x20;
-* Added ROUNDE DecisionRules function that rounds number to even&#x20;
+* Bugfix defining and solving RuleFlow
+* Bugfix invitations Bugfix import rules from xslx and csv Improve function validation
+* Added ROUNDE DecisionRules function that rounds number to even
 * Fix docker image vulnerabilities
 
 ### Version 1.12.0 - 10/2022
@@ -532,15 +535,15 @@ We’ve prepared a [dedicated page](../major-updates/changes-in-version-1.21.2-0
 
 ### Version 1.11.1 - 9/2022
 
-* Minor bug fixes&#x20;
+* Minor bug fixes
 * Fixed buggy date functions
-* Enhanced function validations&#x20;
+* Enhanced function validations
 * Added option to omit quotes on simple strings, complex strings containing special characters \[+-,/%\*()] still need quotes at the beginning and at the end.
-* Added support for arithmetic operations (,-,/,+,%) in functions, e.g. 1+1.&#x20;
+* Added support for arithmetic operations (,-,/,+,%) in functions, e.g. 1+1.
 * Functions SUM, AVG, MIN, MAX, COUNT, MEDIAN, CONCAT, CONCAT\_WS, AND, OR now accept arrays as parameters. Functions EQ and NEQ accept arrays and objects.
 * Improved DecisionTable performance on big rules.
 * Added new functions hinting in decision tables, decision trees and scripting rules.
-* Added new HTTP functions that can be called within decision table or decision tree and perform basic HTTP calls with methods as GET, POST, PUT, PATCH, DELETE.  Documentation page: [integration-functions.md](../../rules/data-types-and-functions/operators/functions/integration-functions.md "mention")
+* Added new HTTP functions that can be called within decision table or decision tree and perform basic HTTP calls with methods as GET, POST, PUT, PATCH, DELETE. Documentation page: [integration-functions.md](../../rules/data-types-and-functions/operators/functions/integration-functions.md "mention")
 * New SOLVE function that can perform solving of other rules within decision tables, decision trees and scripting rules. Documentation page: [integration-functions.md](../../rules/data-types-and-functions/operators/functions/integration-functions.md "mention")
 
 <figure><img src="../../.gitbook/assets/image (2) (2) (1).png" alt="DecisionTable with HTTP and SOLVE methods implemented"><figcaption><p>DecisionTable with HTTP and SOLVE methods implemented</p></figcaption></figure>
@@ -583,14 +586,14 @@ Click here to learn more about [Audit Logging](../../business-intelligence/audit
 
 ### Version 1.8.0 - 5/2022
 
-#### Decision Trees  <mark style="color:purple;">BETA</mark>
+#### Decision Trees <mark style="color:purple;">BETA</mark>
 
-Brand new way to express your business rules. You can use IF, THEN, ELSE, CONDITIONS and RESULTS elements.  Everything is draggable! You can use Decision Trees with current Solver API, so you don't have to make integration changes. Decision Trees also works with Scripting rules and RuleFlow and of course Decision Trees are supported in [Management API](../../api/management-api.md) and [new SDKs](https://app.gitbook.com/s/-MN4F4-qybg8XDATvios/integrations)
+Brand new way to express your business rules. You can use IF, THEN, ELSE, CONDITIONS and RESULTS elements. Everything is draggable! You can use Decision Trees with current Solver API, so you don't have to make integration changes. Decision Trees also works with Scripting rules and RuleFlow and of course Decision Trees are supported in [Management API](../../api/management-api.md) and [new SDKs](https://app.gitbook.com/s/-MN4F4-qybg8XDATvios/integrations)
 
 * Redesigned app layout to better match current corporate design
 * Generate PDF from Decision Tree
 * New option to log in via Microsoft account
-* Rules sorting  according name and last user attributes
+* Rules sorting according name and last user attributes
 * Preset Values in Test Bench
 * Clear Debug console
 * Minor bug fixes
@@ -614,16 +617,16 @@ Brand new way to express your business rules. You can use IF, THEN, ELSE, CONDIT
 
 ### Version 1.6.0 - 03/2022
 
-* Added event timeline for rules and spaces. Supported events are:&#x20;
-  * rule created,&#x20;
-  * rule edited,&#x20;
-  * new rule version,&#x20;
-  * rule renamed,&#x20;
-  * rule moved,&#x20;
-  * rule deleted,&#x20;
-  * api key edited,&#x20;
-  * api key renamed,&#x20;
-  * api key deleted,&#x20;
+* Added event timeline for rules and spaces. Supported events are:
+  * rule created,
+  * rule edited,
+  * new rule version,
+  * rule renamed,
+  * rule moved,
+  * rule deleted,
+  * api key edited,
+  * api key renamed,
+  * api key deleted,
   * space edited.
 * Added new feature: import/export for CSV files.
 * Minor fixes for DecisionTables

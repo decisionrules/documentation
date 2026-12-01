@@ -21,6 +21,7 @@ Your Client and Server image versions **should always exactly match**. Version d
 
 | Version  | Released       | Support status   |
 | -------- | -------------- | ---------------- |
+| 1.28.1   | December 2026  | `🟢 Supported`   |
 | 1.28.0   | November 2026  | `🟢 Supported`   |
 | 1.27.1   | October 2026   | `🟢 Supported`   |
 | 1.27.0   | October 2026   | `🟢 Supported`   |
