@@ -15,6 +15,12 @@ coverY: -882.1114369501468
 * **Fix with AI lets you choose what to repair after a failed test.** If the expected result is correct, ask the assistant to fix the rule and keep the test cases intact. If the rule already returns the right business outcome, review a change to the failed expectation while keeping the rule and test inputs intact.
 * **Connected AI tools can find and review rules in your space.** Open the Model Context Protocol (MCP) connection guide for ChatGPT, Claude, Claude Code, or Codex. From a connected tool, search a folder and its subfolders, check which rules a specific version depends on, or validate a proposed rule before saving it. With write access, you can also leave a comment on a draft revision.
 * **Chats in versioned spaces stay linked to their original revision.** You can read a conversation from another revision. **To continue it or approve a pending change, switch back to its original revision. If the chat predates Space Versioning and has no revision, start a new chat.**
+*   **Copying rules between spaces with the Management API**
+
+    `POST /api/rule` now uses `baseId` as the rule’s ID when that field is present. If you copy a rule to another space on the same database and keep the original `baseId`, the API rejects the request because the ID is already in use.
+
+    * **Creating a copy?** Remove both `baseId` and `ruleId` from the exported JSON so the API generates a new ID.
+    * **Updating an existing rule?** Use `PUT /api/rule/{identifier}/{version}` with the ID or alias and version of the rule in the destination space.
 
 ### Version 1.28.0 - 11/2026
 

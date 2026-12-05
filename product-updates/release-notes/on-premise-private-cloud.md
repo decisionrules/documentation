@@ -18,6 +18,12 @@ Here you can find the release notes for the on-premise & private cloud versions 
 * **Fix with AI.** After a failed test, choose whether to revise the rule or update the expected result.
 * **MCP tools.** Search a folder and its subfolders, validate a proposed rule, or add a revision comment when your connection has write access.
 * **Docker versions.** Use Client and Server `1.28.1.0` together. For AI Assistant features, pair them with AI Engine `1.5.0.0`. Reviewed edits to existing rules in versioned spaces require MongoDB transaction support.
+*   **Copying rules between spaces with the Management API**
+
+    `POST /api/rule` now uses `baseId` as the rule’s ID when that field is present. If you copy a rule to another space on the same database and keep the original `baseId`, the API rejects the request because the ID is already in use.
+
+    * **Creating a copy?** Remove both `baseId` and `ruleId` from the exported JSON so the API generates a new ID.
+    * **Updating an existing rule?** Use `PUT /api/rule/{identifier}/{version}` with the ID or alias and version of the rule in the destination space.
 
 ### Version 1.28.0 - 11/2026
 
