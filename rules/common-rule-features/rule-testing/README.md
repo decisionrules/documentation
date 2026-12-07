@@ -8,6 +8,8 @@ Rule Testing lets you verify rule behavior against saved scenarios. Each scenari
 
 This page provides a focused view of tests for an individual rule. To manage your tests from a global workspace view, navigate to the main Tests section.: [tests](../../../space/tests/ "mention")&#x20;
 
+{% embed url="https://youtu.be/EdZBdri3nEY" %}
+
 ### Main benefits
 
 * Validate rule changes before release.
