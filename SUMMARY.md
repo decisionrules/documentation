@@ -338,7 +338,7 @@
   * [Custom SLA](terms-and-conditions/sla/custom-sla.md)
 * [Sub-Processor List](terms-and-conditions/sub-processor-list.md)
 
-## Get help
+## <i class="fa-circle-question">:circle-question:</i> Get help
 
 * [How to Create a Support Ticket](get-help/how-to-create-a-support-ticket.md)
 
