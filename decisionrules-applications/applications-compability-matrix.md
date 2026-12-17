@@ -2,4 +2,16 @@
 
 **App Version** is the shared version of the DecisionRules Client (FE) and Server (BE). For App Version `1.10.0` and later, install the latest stable BI release. Use the AI Engine version listed for your App Version. See [DecisionRules AI Engine](decisionrules-ai-engine.md) to select and verify the production image tag.<br>
 
-<table data-header-hidden="false" data-header-sticky><thead><tr><th>App Version</th><th width="177.7421875">BI Version</th><th width="183.21875">AI Engine Version</th></tr></thead><tbody><tr><td><code>1.28.1</code></td><td><code>Latest</code></td><td><code>1.5.0</code></td></tr><tr><td><code>1.28.0</code> ≤ App Version &#x3C; <code>1.28.1</code></td><td><code>Latest</code></td><td><code>1.4.0</code></td></tr><tr><td><code>1.26.2</code> ≤ App Version &#x3C; <code>1.28.0</code></td><td><code>Latest</code></td><td><code>1.3.0</code></td></tr><tr><td><code>1.26.1</code> ≤ App Version &#x3C; <code>1.26.2</code></td><td><code>Latest</code></td><td><code>1.2.0</code></td></tr><tr><td><code>1.25.2</code> ≤ App Version &#x3C; <code>1.26.1</code></td><td><code>Latest</code></td><td><code>1.1.0</code></td></tr><tr><td><code>1.24.2</code> ≤ App Version &#x3C; <code>1.25.2</code></td><td><code>Latest</code></td><td><code>1.0.0</code></td></tr><tr><td><code>1.10.0</code> ≤ App Version &#x3C; <code>1.24.2</code></td><td><code>Latest</code></td><td>—</td></tr></tbody></table>
+| App Version                       | Minimum BI Version | AI Engine Version |
+| --------------------------------- | ------------------ | ----------------- |
+| `1.28.1`                          | `1.5.1`            | `1.5.0`           |
+| `1.28.0` ≤ App Version < `1.28.1` | `1.5.1`            | `1.4.0`           |
+| `1.27.0` ≤ App Version < `1.28.0` | `1.5.0`            | `1.3.0`           |
+| `1.26.2` ≤ App Version < `1.27.0` | `1.4.1`            | `1.3.0`           |
+| `1.26.1` ≤ App Version < `1.26.2` | `1.4.0`            | `1.2.0`           |
+| `1.26.0` ≤ App Version < `1.26.1` | `1.4.0`            | `1.1.0`           |
+| `1.25.2` ≤ App Version < `1.26.0` | `1.3.3`            | `1.1.0`           |
+| `1.24.2` ≤ App Version < `1.25.2` | `1.3.3`            | `1.0.0`           |
+| `1.20.0` ≤ App Version < `1.24.2` | `1.3.3`            | —                 |
+| `1.19.1` ≤ App Version < `1.20.0` | `1.3.2`            | —                 |
+| `1.10.0` ≤ App Version < `1.19.1` | `1.0.0`            | —                 |
