@@ -46,12 +46,13 @@ DecisionRules stores its data in MongoDB or a MongoDB-compatible service. The su
 
 | DecisionRules Server | MongoDB (self-hosted or MongoDB Atlas) | Amazon DocumentDB (instance-based cluster) | Azure DocumentDB (formerly Cosmos DB vCore) |
 | -------------------- | -------------------------------------- | ------------------------------------------ | ------------------------------------------- |
-| 1.24.2 and later     | 4.2 – 8.2                              | 5.0, 8.0                                   | 5.0 – 8.0                                   |
+| 1.28.2               | 4.4 – 9.0                              | 5.0, 8.0                                   | 5.0 – 8.0                                   |
+| 1.24.2 – 1.28.1      | 4.2 – 8.2                              | 5.0, 8.0                                   | 5.0 – 8.0                                   |
 | 1.21.4 – 1.23.1      | 4.2 – 8.2                              | 5.0, 8.0                                   | 5.0 – 8.0                                   |
 | 1.21.3               | 4.2 – 8.0                              | 5.0, 8.0                                   | 5.0 – 8.0                                   |
 | 1.20.0 – 1.21.1      | 4.0 – 8.0                              | 4.0, 5.0, 8.0                              | 5.0 – 8.0 (1.21.1 only)                     |
 
-* MongoDB 9.0 is not supported by any DecisionRules version yet.
+* If you run MongoDB 4.2, upgrade the database before deploying DecisionRules Server 1.28.2.
 * Amazon DocumentDB: set `DB_TYPE=DOCUMENTDB`. On engine versions below 8.0.2, add `retryWrites=false` to `MONGO_DB_URI` and `BI_MONGO_DB_URI`.
 * Azure DocumentDB: supported from DecisionRules 1.21.1. Set `DB_TYPE=COSMOSDB_VCORE`. For the setup steps, see [Database - Azure DocumentDB](setup/microsoft-azure-setup/database-azure-cosmosdb.md).
 * RU-based Azure Cosmos DB for MongoDB is deprecated and not covered by this table.

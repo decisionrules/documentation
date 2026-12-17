@@ -50,7 +50,7 @@ Use the AI Engine version that matches the deployed DecisionRules App version. *
 
 | AI Engine Version | Supported App Version(s)          |
 | ----------------- | --------------------------------- |
-| `1.5.0`           | `1.28.1`                          |
+| `1.5.0`           | `1.28.1` ≤ App Version ≤ `1.28.2` |
 | `1.4.0`           | `1.28.0` ≤ App Version < `1.28.1` |
 | `1.3.0`           | `1.26.2` ≤ App Version < `1.28.0` |
 | `1.2.0`           | `1.26.1` ≤ App Version < `1.26.2` |

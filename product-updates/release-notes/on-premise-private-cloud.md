@@ -11,6 +11,11 @@ Here you can find the release notes for the on-premise & private cloud versions 
 
 ## On-Premise / Private Cloud
 
+### Version 1.28.2 - 12/2026
+
+* DecisionRules Server now supports **MongoDB 9.0** and raises the minimum supported MongoDB version to **4.4**. See [Database prerequisites](../../other-deployment-options/docker-and-on-premise/prerequisites.md#database) for supported database versions.
+* Minor Bug Fixes
+
 ### Version 1.28.1 - 12/2026
 
 * **AI Assistant Skills and rule previews.** Choose a Skill to explain a rule, turn a rate sheet into a lookup table, or draft a decision table. Review additions and removals before applying a change. In versioned spaces, choose the draft you want to edit.
