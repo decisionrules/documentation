@@ -236,6 +236,10 @@
 
 ## Business Intelligence
 
+```yaml
+hidden: true
+```
+
 * [Audit Logs](business-intelligence/audit-logs.md)
 
 ## OTHER DEPLOYMENT OPTIONS
@@ -286,6 +290,7 @@
 
 ## DecisionRules applications
 
+* [Architecture and Components](decisionrules-applications/architecture-and-components.md)
 * [DecisionRules Server](decisionrules-applications/server-app.md)
 * [DecisionRules Client](decisionrules-applications/client-app.md)
 * [DecisionRules Business Intelligence](decisionrules-applications/decisionrules-business-intelligence.md)
